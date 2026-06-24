@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", sans-serif;
+  --font-serif: "Playfair Display", serif;
+
+  --color-gold-50: #fcf9f2;
+  --color-gold-100: #f4ecda;
+  --color-gold-200: #e8d7b3;
+  --color-gold-300: #dac08a;
+  --color-gold-400: #cba762;
+  --color-gold-500: #c5a880; /* Core Luxury Gold */
+  --color-gold-600: #a7885e;
+  --color-gold-700: #886d49;
+  --color-gold-800: #6a5235;
+  --color-gold-900: #4f3b26;
+  --color-gold-950: #332517;
+
+  --color-burgundy-50: #fdf2f3;
+  --color-burgundy-100: #fbe3e6;
+  --color-burgundy-200: #f8ccd2;
+  --color-burgundy-300: #f2a7b3;
+  --color-burgundy-400: #e8778b;
+  --color-burgundy-500: #d64765;
+  --color-burgundy-600: #bd2d50;
+  --color-burgundy-700: #9e203f;
+  --color-burgundy-800: #831d38;
+  --color-burgundy-900: #540e21; /* Core Burgundy */
+  --color-burgundy-950: #2d040e;
+
+  --color-obsidian-50: #f6f6f6;
+  --color-obsidian-100: #e7e7e8;
+  --color-obsidian-200: #d1d1d4;
+  --color-obsidian-300: #aeafb5;
+  --color-obsidian-400: #82848e;
+  --color-obsidian-500: #626470;
+  --color-obsidian-600: #4d4f5b;
+  --color-obsidian-700: #3b3c46;
+  --color-obsidian-800: #27282f;
+  --color-obsidian-900: #18191e;
+  --color-obsidian-950: #0a0a0c; /* Core Obsidian */
+}
+
+/* Custom Base Styles */
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  background-color: var(--color-obsidian-950);
+  color: #ffffff;
+  scroll-behavior: smooth;
+}
+
+body.light-mode {
+  background-color: #fdfbf7;
+  color: var(--color-obsidian-950);
+}
+
+/* Custom Utilities for Premium Look */
+.glass-dark {
+  background: rgba(10, 10, 12, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(197, 168, 128, 0.15);
+}
+
+.glass-light {
+  background: rgba(253, 251, 247, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(197, 168, 128, 0.3);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f3ecdc 0%, #c5a880 50%, #886d49 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.border-gold-gradient {
+  border-image: linear-gradient(to right, #886d49, #c5a880, #886d49) 1;
+}
+
+.gold-glow {
+  box-shadow: 0 0 15px rgba(197, 168, 128, 0.2);
+}
+
+.gold-glow-hover:hover {
+  box-shadow: 0 0 25px rgba(197, 168, 128, 0.45);
+}
+
+/* Hide standard cursor if using premium custom cursor */
+.custom-cursor-active {
+  cursor: none;
+}
+.custom-cursor-active a, 
+.custom-cursor-active button, 
+.custom-cursor-active [role="button"] {
+  cursor: none;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-obsidian-950);
+}
+.light-mode ::-webkit-scrollbar-track {
+  background: #fdfbf7;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-800);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-500);
+}
+
+/* Redux confirmation animation */
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+.pulse-glow {
+  animation: pulseGlow 2s infinite ease-in-out;
+}
